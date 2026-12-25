@@ -31,6 +31,10 @@ With Zenitsu connected, ask Claude:
 
 Create a note titled **House rules** in a folder called **Claude** in Zenitsu, and write your conventions there in plain words: special projects, priority bands, which writes need your approval, where reviews go. The skill reads it at the start of every Zenitsu session, and it wins over the skill's general rules. In **Settings → AI apps → Rules for AI apps** you can also make the server itself refuse tasks without a priority, a type or a due date.
 
+## What is in this plugin
+
+Three skills (two of them are the commands above), this README, a licence, an icon and `plugin.json`. There is no MCP server, no hook and no script, so installing it starts nothing on your computer.
+
 ## Privacy
 
 This plugin is text only: it runs no program and sends nothing anywhere. Zenitsu keeps your tasks and notes on your computer. The AI app you connect shares what it reads with its own provider. Full policy: [Zenitsu privacy policy](https://xernaitech.com/app/zenitsu/privacy-policy/).
