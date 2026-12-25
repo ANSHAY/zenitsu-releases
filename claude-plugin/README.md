@@ -18,6 +18,15 @@ This plugin holds only the skill and the commands. Claude needs the Zenitsu tool
 
 The skill and commands work in Claude Code, and in apps that run on the same computer as Zenitsu. In claude.ai chat they load, but Zenitsu cannot be reached from there, so Claude explains how to connect instead.
 
+## Try it
+
+With Zenitsu connected, ask Claude:
+
+- "Add a task to Zenitsu: renew the domain, due Friday."
+- "I have 45 minutes. What should I work on next?"
+- "What did I finish this week in Zenitsu?"
+- `/zenitsu:daily-line fixed the login page`
+
 ## Your own rules
 
 Create a note titled **House rules** in a folder called **Claude** in Zenitsu, and write your conventions there in plain words: special projects, priority bands, which writes need your approval, where reviews go. The skill reads it at the start of every Zenitsu session, and it wins over the skill's general rules. In **Settings → AI apps → Rules for AI apps** you can also make the server itself refuse tasks without a priority, a type or a due date.
@@ -25,3 +34,9 @@ Create a note titled **House rules** in a folder called **Claude** in Zenitsu, a
 ## Privacy
 
 This plugin is text only: it runs no program and sends nothing anywhere. Zenitsu keeps your tasks and notes on your computer. The AI app you connect shares what it reads with its own provider. Full policy: [Zenitsu privacy policy](https://xernaitech.com/app/zenitsu/privacy-policy/).
+
+## Help
+
+- **Claude says the Zenitsu tools are missing:** follow "Connect Zenitsu" above, then check that `claude mcp list` shows `zenitsu` as connected.
+- **It stopped after a Zenitsu update:** reconnect with `/mcp`, or restart Claude Code, so the new `zenitsu-mcp` is used.
+- **Anything else:** [open an issue](https://github.com/ANSHAY/zenitsu-releases/issues) or [contact us](https://xernaitech.com/contact/).

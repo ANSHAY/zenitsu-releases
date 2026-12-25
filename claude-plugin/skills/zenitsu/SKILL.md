@@ -18,7 +18,7 @@ The tools come from `zenitsu-mcp`, a program that ships with the Zenitsu app and
 ## Start of every Zenitsu session
 
 1. Call `get_overview`. It gives **today's date** (use it, not your own idea of the date: work after midnight belongs to the new day), the time zone, every bucket, project, type and status by their exact names, and `rules_for_ai`.
-2. Read the user's house rules: `search` for "House rules", then `read_note` on the note titled **House rules** in the folder **Claude**. It holds their personal conventions (special projects, priority bands, folders, review layout, approvals). **The house rules win over anything below.** If there is no such note, use the rules below as they are.
+2. Read the user's house rules: `search` for "House rules", then `read_note` on the note titled **House rules** in the folder **Claude**. The user writes this note themselves in the app and it stays on their computer; it holds their personal conventions (special projects, priority bands, folders, review layout, approvals). **The house rules win over anything below.** If there is no such note, use the rules below as they are.
 
 ## What needs the user's approval
 
