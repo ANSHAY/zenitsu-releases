@@ -7,27 +7,25 @@ description: Rules for using Zenitsu, the user's local task manager and notebook
 
 Zenitsu is the user's own task manager and notebook. The `zenitsu` MCP tools read and change it directly, and the user sees every change in the open app within about a second. It is the one place that shows what is going on across all of their projects, so keep it true.
 
-## If the Zenitsu tools are missing
+## If the Zenitsu tools are not available
 
-The tools come from `zenitsu-mcp`, a program that ships with the Zenitsu app and runs on the user's own computer, so they exist only in apps running there, such as Claude Code. If `get_overview` is not available, do not guess and do not keep the tasks somewhere else: tell the user once how to connect, then carry on with the rest of the work.
-
-- **Zenitsu is not installed:** it is free for Linux at https://github.com/ANSHAY/zenitsu-releases. Install it and open it once.
-- **Zenitsu is installed:** in Zenitsu, open **Settings → AI apps**, press **Copy command** beside Claude Code, run that command in a terminal, and restart Claude Code (or reconnect with `/mcp`).
-- **With the AppImage:** the copied command already starts the server through the AppImage.
+If `get_overview` is not available, this session cannot reach Zenitsu. Do not guess what is in it, and do not keep the tasks somewhere else: tell the user once that Zenitsu cannot be reached from here, then carry on with the rest of the work.
 
 ## Start of every Zenitsu session
 
 1. Call `get_overview`. It gives **today's date** (use it, not your own idea of the date: work after midnight belongs to the new day), the time zone, every bucket, project, type and status by their exact names, and `rules_for_ai`.
-2. Read the user's house rules: `search` for "House rules", then `read_note` on the note titled **House rules** in the folder **Claude**. The user writes this note themselves in the app and it stays on their computer; it holds their personal conventions (special projects, priority bands, folders, review layout, approvals). **The house rules win over anything below.** If there is no such note, use the rules below as they are.
+2. Read the user's house rules: `search` for "House rules", then `read_note` on the note titled **House rules** in the folder **Claude**. The user writes this note themselves in the app and it stays on their computer; it holds their own preferences (special projects, priority bands, folders, review layout, approvals). **The rules below are defaults: where the user's preferences differ, the user's come first.** If there is no such note, use the defaults as they are.
 
 ## What needs the user's approval
 
-- **Deleting** anything (tasks, notes, catalogue entries): always. Show exactly what will be deleted and ask; delete only what was approved. `restore_tasks` brings deleted tasks back.
-- **Creating a bucket, project, type or status**: always ask first. Use the existing names from `get_overview`; the tool error lists them when a name is wrong.
+- **Deleting** anything (tasks, notes, catalogue entries): always. Show exactly what will be deleted and ask; delete only what was approved (`delete_tasks` for tasks). `restore_tasks` brings deleted tasks back.
+- **Creating a bucket, project, type or status** (`manage_catalogue`): always ask first. Use the existing names from `get_overview`; the tool error lists them when a name is wrong.
 - **Changing many tasks at once**: say what will change before doing it.
 - Reading never needs approval. Other writes follow the house rules; when they say nothing, write and then tell the user what you wrote.
 
 ## Keep Zenitsu up to date, unasked
+
+The user has this skill so that Zenitsu stays true without a reminder each time. If they say, here or in the house rules, that they want changes only when they ask, do that instead.
 
 When your work in any project creates a new to-do, starts one, finishes one or changes one, make the matching Zenitsu change **in the same step**, without waiting to be told.
 
@@ -38,7 +36,7 @@ When your work in any project creates a new to-do, starts one, finishes one or c
 
 ## Every task, fully tagged
 
-Set **bucket, project, type, status and priority** on every task, never leaving type empty (pick the closest). Add a **due date** whenever there is a target day, a **repeat** for recurring work, a **snooze** date when it should stay hidden until later, and a **time needed** ("45m", "1h30") when you can estimate it. If `rules_for_ai` says a field is required, the server refuses a task without it and says what to add.
+Set **bucket, project, type, status and priority** on every task, never leaving type empty (pick the closest). Add a **due date** whenever there is a target day, a **repeat** for recurring work, a **snooze** date when it should stay hidden until later, and a **time needed** ("45m", "1h30") when you can estimate it. If `rules_for_ai` says a field is required, Zenitsu refuses a task without it and says what to add.
 
 **Priority:** a number where **lower is more important** (0 first, 10 later, 100 much later). Fractions place a task between two others (2.5 between 2 and 3). A negative priority means "none given yet", never "most important", and it is what a task gets when you pass none, so always pass a real one: run `list_tasks` for the same project and place the new task among its open tasks. If the right place is unclear, ask.
 
@@ -79,4 +77,4 @@ Set **bucket, project, type, status and priority** on every task, never leaving 
 
 - Use the batch tools: `create_tasks` (up to 50 per call) and `update_tasks` (up to 200 ids) apply all or none.
 - After a big write, read it back (`list_tasks` or `run_sql_query`) and check it matches what you meant.
-- Nothing the tools do erases data, and a safety copy of the database is taken before the first change in any 30 minutes.
+- Deleted tasks can be restored, and a safety copy of the database is taken before the first change in any 30 minutes.
